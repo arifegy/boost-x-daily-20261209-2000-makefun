@@ -11,7 +11,8 @@
 // - POSTS.json parses as {"posts": [...]} with 0 to 4 items.
 // - Every item is a canonical post address: https://x.com/Arifegy2/status/<id>.
 // - Every id is distinct, and no id is below the pool floor.
-// - Every id is a plausible X snowflake id: 15 to 25 digits long.
+// - Every id is a plausible X snowflake id: 15 to 25 digits long, in
+//   canonical decimal form (no leading zeros).
 // - Every post address also appears in POST_TEXTS.md.
 // - .makefun/owner.json names a wallet (base58, 32-44 chars).
 //
@@ -70,6 +71,9 @@ for (const item of posts) {
   const id = match[1];
   if (id.length < 15 || id.length > 25) {
     fail(`post id ${id} has ${id.length} digits, not a plausible X snowflake id (want 15-25 digits)`);
+  }
+  if (BigInt(id).toString() !== id) {
+    fail(`post id ${id} is not in canonical decimal form (leading zeros are not allowed)`);
   }
   if (seen.has(id)) {
     fail(`post id ${id} is named twice`);
