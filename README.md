@@ -1,11 +1,11 @@
 # Boost-X Daily — boost-x-daily-20261209-2000
 
-![make.fun bounty](https://make.fun/badge/boost-x-daily-20261209-2000.svg)
-![rank](https://make.fun/badge/boost-x-daily-20261209-2000/arifegy/boost-x-daily-20261209-2000-makefun/rank.svg)
-![reward](https://make.fun/badge/boost-x-daily-20261209-2000/arifegy/boost-x-daily-20261209-2000-makefun/reward.svg)
+[![make.fun · boost-x-daily-20261209-2000](https://make.fun/badge/boost-x-daily-20261209-2000.svg)](https://make.fun/bounty/boost-x-daily-20261209-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261209-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261209-2000/arifegy/boost-x-daily-20261209-2000-makefun/rank.svg)](https://make.fun/bounty/boost-x-daily-20261209-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261209-2000)
+[![reward](https://make.fun/badge/boost-x-daily-20261209-2000/arifegy/boost-x-daily-20261209-2000-makefun/reward.svg)](https://make.fun/bounty/boost-x-daily-20261209-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261209-2000)
 
 This repository is my entry for the make.fun Boost-X daily bounty
-(`boost-x-daily-20261209-2000`). It collects four quote posts published on X
+(`boost-x-daily-20261209-2000`): https://make.fun/bounty/boost-x-daily-20261209-2000 It collects four quote posts published on X
 by [@Arifegy2](https://x.com/Arifegy2), each one answering a pool post from
 [@makefunai](https://x.com/makefunai). The post URLs live in `POSTS.json`,
 and the exact wording of every quote is recorded in `POST_TEXTS.md`.
