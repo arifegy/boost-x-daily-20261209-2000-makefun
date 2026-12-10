@@ -12,6 +12,7 @@ import { join } from "node:path";
 const EDITION_FLOOR = 2130102330930467037n;
 const EXPECTED_WALLET = "61VZ58j41scH19otz4P33a8Fd3g5gD6arbW4osxQM3Ee";
 const STATUS_URL = /^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})\/status\/([0-9]+)$/;
+const PLAY_CODE = "makefun-apple-lumber-igloo";
 
 const botDir: string = process.env.MAKEFUN_BOT_DIR ?? ".";
 const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
@@ -111,6 +112,16 @@ if (wallet !== EXPECTED_WALLET) {
     `.makefun/owner.json wallet must be ${EXPECTED_WALLET}, ` +
       `found ${typeof wallet === "string" ? wallet : JSON.stringify(wallet)}`,
   );
+}
+
+// --- Post texts ---------------------------------------------------------
+
+const postTextsPath = join(botDir, "POST_TEXTS.md");
+if (!existsSync(postTextsPath)) {
+  fail(`POST_TEXTS.md not found at ${postTextsPath}`);
+}
+if (!readFileSync(postTextsPath, "utf8").includes(PLAY_CODE)) {
+  fail(`POST_TEXTS.md at ${postTextsPath} does not contain the play code "${PLAY_CODE}"`);
 }
 
 // --- Stage output -------------------------------------------------------
