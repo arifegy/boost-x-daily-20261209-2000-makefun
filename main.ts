@@ -13,7 +13,8 @@
 // - Every id is distinct, and no id is below the pool floor.
 // - Every id is a plausible X snowflake id: 15 to 25 digits long, in
 //   canonical decimal form (no leading zeros).
-// - Every post address also appears in POST_TEXTS.md.
+// - Every post address also appears in POST_TEXTS.md, and POST_TEXTS.md
+//   carries this pool's play code.
 // - .makefun/owner.json names a wallet (base58, 32-44 chars).
 //
 // Outside the grader's container, MAKEFUN_BOT_DIR and MAKEFUN_OUTPUT_DIR
@@ -89,6 +90,10 @@ try {
   postTexts = readFileSync(join(BOT_DIR, 'POST_TEXTS.md'), 'utf8');
 } catch (err) {
   fail(`POST_TEXTS.md could not be read from ${BOT_DIR}: ${(err as Error).message}`);
+}
+const PLAY_CODE = 'makefun-apple-lumber-igloo';
+if (!postTexts.includes(PLAY_CODE)) {
+  fail(`POST_TEXTS.md does not contain the pool play code ${PLAY_CODE}`);
 }
 for (const item of posts) {
   if (!postTexts.includes(item as string)) {
